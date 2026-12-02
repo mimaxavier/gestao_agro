@@ -10,7 +10,8 @@ import logging
 logger = logging.getLogger(__name__)
 
 class FeedingRecordRepository:
-
+    def __init__(self, db_path="database/farm.db"):
+        self.db_path = db_path
 
     def save(self, feedingrecord: FeedingRecord):
         logger.info(
@@ -19,7 +20,7 @@ class FeedingRecordRepository:
             feedingrecord.feeding_type.value,
         )
 
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -64,7 +65,7 @@ class FeedingRecordRepository:
             WHERE id = ?
         """
 
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -93,7 +94,7 @@ class FeedingRecordRepository:
         )
 
     def find_all(self):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -129,7 +130,7 @@ class FeedingRecordRepository:
 
     
     def update(self, feedingrecord: FeedingRecord):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -173,7 +174,7 @@ class FeedingRecordRepository:
 
     
     def delete(self, id: int):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()

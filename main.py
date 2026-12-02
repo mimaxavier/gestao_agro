@@ -1,13 +1,8 @@
 from fastapi import FastAPI, HTTPException, Depends
 from services.animal_service import AnimalService
-from schemas.animal import AnimalResponse
-from schemas.animal import AnimalCreate
-from schemas.animal import AnimalUpdate
+from schemas.animal import AnimalResponse, AnimalCreate, AnimalUpdate
 from repositories.animal_repository import AnimalRepository
-from datetime import date
 from models.animal import Animal
-from fastapi.testclient import TestClient
-from fastapi import Path
 
 
 # Servidor: uvicorn main:app --reload
@@ -73,3 +68,14 @@ def update_animal(dados: AnimalUpdate, animal_id: int, animal_service = Depends(
     animal_updated = animal_service.get_by_id(animal_id)
 
     return animal_updated
+
+@app.delete("/animals/{animal_id}", status_code=204)
+def delete_animal(animal_id: int, animal_service = Depends
+                  (get_animal_service)):
+    try:
+        animal_service.remove(animal_id)
+    except ValueError as erro:
+        if str(erro) == "O registro não existe!":
+            raise HTTPException(status_code=404, detail=str(erro))
+        raise
+

@@ -35,6 +35,18 @@ class Animal:
          
         if weight<=0:
             raise ValueError("Peso não pode ser menor ou igual a 0. Digite um peso válido!")
+
+        if weight>1500:
+            raise ValueError("Peso não pode ser maior que 1500kg!")
+
+    @property
+    def weight(self):
+        return self._weight
+
+    @weight.setter
+    def weight(self, value):
+        self._validate_weight(value)
+        self._weight = value
             
         
     def _validate_birthdate(self, birthdate):

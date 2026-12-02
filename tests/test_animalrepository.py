@@ -7,7 +7,8 @@ from enums.FeedType import FeedType
 import pytest
 import sqlite3
 
-def test_save():
+def test_save(test_db_path):
+    print(f"\nBANCO UTILIZADO: {test_db_path}")
 
     animal001 = Animal("bovine", "23/05/2024", 300)
 

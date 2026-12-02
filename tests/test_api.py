@@ -122,4 +122,44 @@ def test_updated_animal(client):
             'id': animal_id, 'species': 'Bovino', 'birth_date': '2024-03-12', 'weight': 200
         }
 
+def test_not_updated_animal_inexistent(client):
+    client, repository = client
 
+    animal_id = 1
+
+    response = client.put(f"/animals/{animal_id}", json={
+           "species": "Bovino",
+           "birth_date": "2024-03-12",
+           "weight": 200
+       })
+
+        # Assert
+
+    assert response.status_code == 404
+
+def test_delete_animal(client):
+    client, repository = client
+
+    animal = client.post("/animals", json={
+           "species": "bovino",
+           "birth_date": "2024-04-03",
+           "weight": 255
+    })
+
+    animal_id = animal.json()["id"]
+
+    response_delete = client.delete(f"/animals/{animal_id}")
+
+    response_get = client.get(f"/animals/{animal_id}")
+   
+
+    assert response_delete.status_code == 204
+
+    assert response_get.status_code == 404
+
+def test_delete_animal_inexistent(client):
+    client, repository = client
+
+    response_delete = client.delete(f"/animals/1")
+
+    assert response_delete.status_code == 404

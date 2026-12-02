@@ -104,46 +104,10 @@ def test_remove_animal():
     # Result
     assert animal is None
 
-    # Updating Weight
 
-def test_updating_weight():
-    # Create Object
-        animal033 = Animal("bovine", "20/06/2024", 400)
-    
-    # Create Service
-        service033 = AnimalService()
-    
-    # Saving Object
-        service033.register(animal033)
 
-    # Updating weight
-        service033.update_weight(animal033, 450)
-    
-    # Getting by id
-        updated_animal = service033.get_by_id(animal033.id)
-    
-    # Result
-        assert updated_animal.weight == 450
 
-def test_update_weight_cannot_be_zero_or_negative():
-    animal = Animal("bovine", "20/06/2024", 400)
-    service = AnimalService()
-
-    service.register(animal)
-
-    with pytest.raises(ValueError):
-        service.update_weight(animal, 0)
-
-def test_update_weight_cannot_be_negative():
-    animal = Animal("bovine", "20/06/2024", 400)
-    service = AnimalService()
-
-    service.register(animal)
-
-    with pytest.raises(ValueError):
-        service.update_weight(animal, -10)
-
-def test_update_with_validate():
+def test_not_update_inexistent_register():
     # Create an object
     animal022 = Animal("Bovine", "27/01/2026", 100)
     service022 = AnimalService()
@@ -164,14 +128,20 @@ def test_if_object_is_ready_for_persistence():
         service023.register(animal024)
     assert str(exc_info.value) == "O registro já existe."
 
-def test_if_weight_is_less_than_1500():
-    animal025 = Animal("Bovine", "28/01/2026", 1502)
-    service025 = AnimalService()
+def test_update_only_species():
+    animal028 = Animal("Bovine", "28/01/2026", 150)
+    service029 = AnimalService()
 
-     # Results
-    with pytest.raises(ValueError) as exc_info:
-          service025.register(animal025)
-    assert str(exc_info.value) == "O animal não pode ter peso superior a 1500kg"
+    service029.register(animal028)
+
+    animal028.species = "Caprine"
+
+    service029.update(animal028)
+
+    service029.get_by_id(animal028.id)
+
+    assert animal028.species == "Caprine"
+     
         
 
 

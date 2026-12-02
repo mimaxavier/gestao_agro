@@ -23,25 +23,18 @@ class AnimalService:
 
         if animal_db is None:
             raise ValueError("O registro não existe!")
-        else:
-            return id
-
-    def _validate_weight(self, animal):
-        if animal.weight>1500:
-            raise ValueError("O animal não pode ter peso superior a 1500kg")
-
+        
+        return id
         
     # CRUD methods
 
     def register(self, animal):
         self._validate_object_is_ready_for_register(animal)
-        self._validate_weight(animal)
         self.repository.save(animal)
 
         logger.info(f"Registrando animal de ID = {animal.id}.")
 
         return animal
-
         
 
     def findall(self):
@@ -51,7 +44,6 @@ class AnimalService:
 
     def update(self, animal):
         self._validate_if_animal_exists(animal.id)
-        self._validate_weight(animal)
         self.repository.update(animal)
 
         logger.info(f"Atualizando animal de ID = {animal.id}")
@@ -65,23 +57,6 @@ class AnimalService:
     def get_by_id(self, id):
         return self.repository.get_by_id(id)
     
-    
-    # Update Weight
-    
-    def update_weight(self, animal, current_weight):
-        if current_weight <= 0:
-            raise ValueError(
-            "Peso não pode ser menor ou igual a 0. Digite um peso válido!"
-        )
-
-        if current_weight > 1500:
-            raise ValueError(
-            "O animal não pode ter peso superior a 1500kg"
-        )
-
-        animal.weight = current_weight
-
-        return self.update(animal)
 
     # Business Rules
 

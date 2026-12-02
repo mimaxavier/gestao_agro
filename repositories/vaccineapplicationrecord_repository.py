@@ -1,18 +1,17 @@
 from database.connection import get_connection
 from datetime import date
-from datetime import datetime
 from models.vaccineapplicationrecord import VaccineApplication
 from enums.VaccineName import VaccineName
-from typing import Optional
 import logging
 
 logger = logging.getLogger(__name__)
 
 class VaccineApplicationRepository:
-
+    def __init__(self, db_path="database/farm.db"):
+        self.db_path = db_path
     
     def save(self, vaccineapplication: VaccineApplication):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -51,7 +50,7 @@ class VaccineApplicationRepository:
             WHERE id = ?
         """
 
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -73,7 +72,7 @@ class VaccineApplicationRepository:
         )
 
     def find_all(self):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -110,7 +109,7 @@ class VaccineApplicationRepository:
 
     
     def update(self, vaccineapplication: VaccineApplication):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -143,7 +142,7 @@ class VaccineApplicationRepository:
 
     
     def delete(self, id: int):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()

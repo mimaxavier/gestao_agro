@@ -53,6 +53,12 @@ def test_weight_cannot_be_empty():
 
     assert str(exc_info.value) == "Precisa digitar um peso."
 
+def test_weight_cannot_be_higher_than_1500():
+    with pytest.raises(ValueError) as exc_info:
+        animal6 = Animal("bovine", "12/12/2023", 1501)
+
+    assert str(exc_info.value) == "Peso não pode ser maior que 1500kg!"
+
 def test_must_be_int():
     with pytest.raises(TypeError) as exc_info:
         animal6 = Animal("bovine", "12/12/2023", "oi")
@@ -80,6 +86,12 @@ def test_birthdate_must_be_date():
         animal9 = Animal("bovine", 23092026, 250)
 
         assert str(exc_info.value) == "Não é um tipo date válido!"
+
+def test_weight_cannot_be_higher_than_1500():
+    with pytest.raises(ValueError) as exc_info:
+        animal001 = Animal("bovine", "24/03/2021", 1501)
+
+    assert str(exc_info.value) == "Peso não pode ser maior que 1500kg!"
 
 #Calcular idade
 '''def test_calculate_age():

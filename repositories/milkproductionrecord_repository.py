@@ -6,6 +6,8 @@ import logging
 logger = logging.getLogger(__name__)
 
 class MilkProductionRecordRepository:
+    def __init__(self, db_path="database/farm.db"):
+        self.db_path = db_path
 
     def save(self, milkproductionrecord):
 
@@ -16,7 +18,7 @@ class MilkProductionRecordRepository:
             f"{milkproductionrecord.id}"
         )
 
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -54,7 +56,7 @@ class MilkProductionRecordRepository:
             WHERE id = ?
         """
 
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -83,7 +85,7 @@ class MilkProductionRecordRepository:
 
     
     def find_all(self):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -122,7 +124,7 @@ class MilkProductionRecordRepository:
 
     
     def update(self, milkproductionrecord: MilkProductionRecord):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
@@ -155,7 +157,7 @@ class MilkProductionRecordRepository:
 
     
     def delete(self, id: int):
-        conn = get_connection()
+        conn = get_connection(self.db_path)
 
         try:
             cursor = conn.cursor()
