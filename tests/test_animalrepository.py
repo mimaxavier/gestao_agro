@@ -4,44 +4,43 @@ from datetime import date
 from repositories.feedingrecord_repository import FeedingRecordRepository
 from models.feedingrecord import FeedingRecord
 from enums.FeedType import FeedType
+from database.connection import get_connection
 import pytest
 import sqlite3
 
+
 def test_save(test_db_path):
+    repository = AnimalRepository(db_path=test_db_path)
     print(f"\nBANCO UTILIZADO: {test_db_path}")
 
     animal001 = Animal("bovine", "23/05/2024", 300)
 
-    repositorio001 = AnimalRepository()
-
-    animal_id = repositorio001.save(animal001)
+    animal_id = repository.save(animal001)
 
     assert animal_id is not None
 
 
-def test_get_by_id():
+def test_get_by_id(test_db_path):
+    repository = AnimalRepository(db_path=test_db_path)
     animal002 = Animal("suine", "22/01/2025", 100)
-    repositorio002 = AnimalRepository()
+    animal_id = repository.save(animal002)
 
-    animal_id = repositorio002.save(animal002)
-
-    animal = repositorio002.get_by_id(animal_id)
+    animal = repository.get_by_id(animal_id)
 
     assert animal.species == "suine"
     assert animal.birth_date == date(2025, 1, 22)
     assert animal.weight == 100
     assert animal.id == animal_id
 
-def test_findall():
+def test_findall(test_db_path):
+    repository = AnimalRepository(db_path=test_db_path)
     animal015 = Animal("bovine", "25/04/2022", 300)
     animal016 = Animal("caprine", "15/02/2024", 250)
 
-    repository015 = AnimalRepository()
+    repository.save(animal015)
+    repository.save(animal016)
 
-    repository015.save(animal015)
-    repository015.save(animal016)
-
-    animals = repository015.find_all()
+    animals = repository.find_all()
 
     assert isinstance(animals, list)
 
@@ -53,46 +52,42 @@ def test_findall():
     assert animals_by_id[animal016.id].species == "caprine"
     assert animals_by_id[animal016.id].birth_date == date(2024, 2, 15)
 
-def test_update():
+def test_update(test_db_path):
+    repository = AnimalRepository(db_path=test_db_path)
     animal = Animal("suine", "12/09/2020", 156)
-
-    repo = AnimalRepository()
-
-    animal_id = repo.save(animal)
-
+    animal_id = repository.save(animal)
     # altera algo
     animal.species = "bovine"
     animal.id = animal_id
 
-    repo.update(animal)
+    repository.update(animal)
 
-    updated = repo.get_by_id(animal_id)
+    updated = repository.get_by_id(animal_id)
 
     assert updated.species == "bovine"
 
-def test_delete():
+def test_delete(test_db_path):
+    repository = AnimalRepository(db_path=test_db_path)
     #criação
     animal = Animal("suine", "12/09/2020", 156)
-    repo = AnimalRepository()
 
     #ação
-    animal_id = repo.save(animal)
-    repo.delete(animal_id)
+    animal_id = repository.save(animal)
+    repository.delete(animal_id)
 
     #resultado
-    result = repo.get_by_id(animal_id)
+    result = repository.get_by_id(animal_id)
     assert result is None
 
-def test_database_should_not_allow_delete_animal_with_feeding_record():
+def test_database_should_not_allow_delete_animal_with_feeding_record(test_db_path):
+    animal_repository = AnimalRepository(db_path=test_db_path)
+    feeding_repository = FeedingRecordRepository(db_path=test_db_path)
 
     animal = Animal(
         species="Bovino",
         birth_date="20/01/2024",
         weight=450
     )
-
-    animal_repository = AnimalRepository()
-    feeding_repository = FeedingRecordRepository()
 
     animal_repository.save(animal)
 
